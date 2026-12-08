@@ -353,4 +353,14 @@ loadTheme();
 
 initializeApp();
 
-
+// REGISTER SERVICE WORKER
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", async () => {
+        try {
+            await navigator.serviceWorker.register("./sw.js");
+            console.log("EMMY AI offline support activated!");
+        } catch (error) {
+            console.error("Service Worker error:", error);
+        }
+    });
+}
