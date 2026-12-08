@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090711">
+
+    <title>EMMY AI — Intelligence Without Limits</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EMMY AI</h2>
+                <span>Intelligence Without Limits</span>
+            </div>
+        </div>
+
+        <button class="new-chat" onclick="newChat()">
+            ＋ New Chat
+        </button>
+
+        <div class="sidebar-title">YOUR CHATS</div>
+
+        <div id="chatHistory" class="chat-history">
+            <p class="empty-history">No conversations yet</p>
+        </div>
+
+        <div class="sidebar-bottom">
+            <button onclick="openSettings()">⚙ Settings</button>
+            <button onclick="toggleTheme()">◐ Appearance</button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="menu-btn" onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <div class="top-title">
+                <h3>EMMY AI</h3>
+                <span id="connectionStatus">● Ready to assist</span>
+            </div>
+
+            <button class="profile-btn">E</button>
+
+        </header>
+
+        <!-- CHAT AREA -->
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-logo">E</div>
+
+                <h1>Welcome to <span>EMMY AI</span></h1>
+
+                <p>
+                    Your personal AI assistant.
+                    What would you like to explore today?
+                </p>
+
+                <div class="suggestions">
+
+                    <button onclick="useSuggestion('Help me learn Python')">
+                        <span>💻</span>
+                        <b>Learn coding</b>
+                        <small>Improve your programming skills</small>
+                    </button>
+
+                    <button onclick="useSuggestion('Help me with my studies')">
+                        <span>📚</span>
+                        <b>Study assistant</b>
+                        <small>Understand difficult topics</small>
+                    </button>
+
+                    <button onclick="useSuggestion('Give me creative project ideas')">
+                        <span>💡</span>
+                        <b>Creative ideas</b>
+                        <small>Discover something new</small>
+                    </button>
+
+                    <button onclick="useSuggestion('Tell me what you can do')">
+                        <span>🤖</span>
+                        <b>Explore EMMY AI</b>
+                        <small>Discover your AI assistant</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="messages" class="messages"></div>
+
+        </section>
+
+        <!-- INPUT AREA -->
+        <footer class="input-section">
+
+            <div class="mode-selector">
+
+                <button class="mode active" id="onlineMode"
+                    onclick="setMode('online')">
+                    ☁ Online
+                </button>
+
+                <button class="mode" id="offlineMode"
+                    onclick="setMode('offline')">
+                    ◉ Offline
+                </button>
+
+                <button class="mode" id="codingMode"
+                    onclick="setMode('coding')">
+                    </> Coding
+                </button>
+
+            </div>
+
+            <div class="input-box">
+
+                <textarea
+                    id="userInput"
+                    placeholder="Message EMMY AI..."
+                    rows="1"
+                    onkeydown="handleEnter(event)">
+                </textarea>
+
+                <button id="sendBtn" onclick="sendMessage()">
+                    ➤
+                </button>
+
+            </div>
+
+            <p class="disclaimer">
+                EMMY AI can make mistakes. Verify important information.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal" id="settingsModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeSettings()">×</button>
+
+        <h2>EMMY AI Settings</h2>
+
+        <p>Personalize your AI experience.</p>
+
+        <label>AI Personality</label>
+
+        <select id="personality">
+            <option value="friendly">Friendly</option>
+            <option value="professional">Professional</option>
+            <option value="technical">Technical</option>
+        </select>
+
+        <label>AI Model</label>
+
+        <select id="modelSelect">
+            <option value="auto">Automatic</option>
+            <option value="local">Local model</option>
+            <option value="cloud">Cloud model</option>
+        </select>
+
+        <button class="save-settings" onclick="saveSettings()">
+            Save Settings
+        </button>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+          </html>
