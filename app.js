@@ -364,3 +364,107 @@ if ("serviceWorker" in navigator) {
         }
     });
 }
+// EMMY AI PERSONAL MEMORY
+
+function getMemories() {
+    return JSON.parse(
+        localStorage.getItem("emmy_memories") || "[]"
+    );
+}
+
+// ADD MEMORY
+function addMemory() {
+    const input = document.getElementById("memoryInput");
+
+    const value = input.value.trim();
+
+    if (!value) return;
+
+    const memories = getMemories();
+
+    if (memories.some(m => m.text.toLowerCase() === value.toLowerCase())) {
+        alert("This memory already exists.");
+        return;
+    }
+
+    memories.push({
+        id: Date.now().toString(),
+        text: value
+    });
+
+    localStorage.setItem(
+        "emmy_memories",
+        JSON.stringify(memories)
+    );
+
+    input.value = "";
+
+    renderMemories();
+
+    alert("Memory saved successfully!");
+}
+
+// DISPLAY MEMORIES
+function renderMemories() {
+    const container = document.getElementById("memoryList");
+
+    if (!container) return;
+
+    const memories = getMemories();
+
+    container.innerHTML = "";
+
+    if (memories.length === 0) {
+        container.textContent = "No saved memories yet.";
+        return;
+    }
+
+    memories.forEach(memory => {
+        const item = document.createElement("div");
+
+        item.className = "memory-item";
+
+        const text = document.createElement("span");
+        text.textContent = memory.text;
+
+        const button = document.createElement("button");
+        button.textContent = "×";
+        button.setAttribute("aria-label", "Delete memory");
+
+        button.onclick = () => deleteMemory(memory.id);
+
+        item.appendChild(text);
+        item.appendChild(button);
+
+        container.appendChild(item);
+    });
+}
+
+// DELETE ONE MEMORY
+function deleteMemory(id) {
+    const updated = getMemories().filter(m => m.id !== id);
+
+    localStorage.setItem(
+        "emmy_memories",
+        JSON.stringify(updated)
+    );
+
+    renderMemories();
+}
+
+// CLEAR ALL MEMORIES
+function clearMemory() {
+    if (!confirm("Delete all saved memories?")) return;
+
+    localStorage.removeItem("emmy_memories");
+
+    renderMemories();
+}
+
+// LOAD MEMORY SETTINGS
+const originalOpenSettings = openSettings;
+
+openSettings = function() {
+    originalOpenSettings();
+    renderMemories();
+};
