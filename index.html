@@ -183,9 +183,37 @@
             <option value="cloud">Cloud model</option>
         </select>
 
-        <button class="save-settings" onclick="saveSettings()">
-            Save Settings
-        </button>
+        <div class="memory-section">
+
+    <h3>🧠 Personal Memory</h3>
+
+    <p>Information EMMY AI can remember between conversations.</p>
+
+    <div class="memory-input">
+
+        <input
+            type="text"
+            id="memoryInput"
+            placeholder="What should EMMY AI remember?"
+        >
+
+        <button onclick="addMemory()">+</button>
+
+    </div>
+
+    <div id="memoryList"></div>
+
+    <button
+        class="clear-memory"
+        onclick="clearMemory()">
+        Clear All Memories
+    </button>
+
+</div>
+
+<button class="save-settings" onclick="saveSettings()">
+    Save Settings
+</button> 
 
     </div>
 
