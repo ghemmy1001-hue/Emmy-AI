@@ -106,16 +106,6 @@ async function sendMessage() {
             "Sorry, I couldn't connect to the AI engine. Please try again."
         );
 
-        console.error(error);
-    }
-}
-
-if (!text) return;
-
-welcomeScreen.style.display = "none";
-
-if (!currentChatId) {
-
 // DISPLAY MESSAGES
 function addMessage(role, text) {
 const message = document.createElement("div");
