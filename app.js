@@ -29,6 +29,8 @@ return Date.now().toString();
 
 // SEND MESSAGE
 async function sendMessage() {
+    console.log("EMMY SEND BUTTON CLICKED");
+    
     const text = userInput.value.trim();
 
     if (!text) return;
