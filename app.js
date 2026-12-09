@@ -115,39 +115,6 @@ if (!text) return;
 welcomeScreen.style.display = "none";
 
 if (!currentChatId) {
-    currentChatId = generateId();
-
-    conversations.unshift({
-        id: currentChatId,
-        title: text.slice(0, 35),
-        messages: [],
-        date: new Date().toISOString()
-    });
-}
-
-const chat = conversations.find(c => c.id === currentChatId);
-
-if (!chat) return;
-
-chat.messages.push({
-    role: "user",
-    text: text
-});
-
-addMessage("user", text);
-
-userInput.value = "";
-userInput.style.height = "auto";
-
-saveChats();
-renderHistory();
-
-showConnectionNotice();
-
-
-
-}
-
 
 // DISPLAY MESSAGES
 function addMessage(role, text) {
