@@ -6,6 +6,7 @@ let currentChatId = null;
 const messages = document.getElementById("messages");
 const chatArea = document.getElementById("chatArea");
 const userInput = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
 const welcomeScreen = document.getElementById("welcomeScreen");
 
 
