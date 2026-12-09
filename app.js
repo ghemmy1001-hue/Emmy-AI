@@ -27,9 +27,85 @@ return Date.now().toString();
 
 
 // SEND MESSAGE
-function sendMessage() {
-const text = userInput.value.trim();
+async function sendMessage() {
+    const text = userInput.value.trim();
 
+    if (!text) return;
+
+    welcomeScreen.style.display = "none";
+
+    if (!currentChatId) {
+        currentChatId = generateId();
+
+        conversations.unshift({
+            id: currentChatId,
+            title: text.slice(0, 35),
+            messages: [],
+            date: new Date().toISOString()
+        });
+    }
+
+    const chat = conversations.find(
+        c => c.id === currentChatId
+    );
+
+    if (!chat) return;
+
+    chat.messages.push({
+        role: "user",
+        text: text
+    });
+
+    addMessage("user", text);
+
+    userInput.value = "";
+    userInput.style.height = "auto";
+
+    saveChats();
+    renderHistory();
+
+    const typing = document.createElement("div");
+    typing.className = "message assistant";
+    typing.id = "emmyTyping";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "E";
+
+    const content = document.createElement("div");
+    content.className = "message-content";
+    content.textContent = "EMMY AI is thinking...";
+
+    typing.append(avatar, content);
+    messages.appendChild(typing);
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    try {
+        const reply = await requestAI(chat);
+
+        typing.remove();
+
+        chat.messages.push({
+            role: "assistant",
+            text: reply
+        });
+
+        addMessage("assistant", reply);
+
+        saveChats();
+
+    } catch (error) {
+        typing.remove();
+
+        addMessage(
+            "assistant",
+            "Sorry, I couldn't connect to the AI engine. Please try again."
+        );
+
+        console.error(error);
+    }
+}
 
 if (!text) return;
 
@@ -468,3 +544,45 @@ openSettings = function() {
     originalOpenSettings();
     renderMemories();
 };
+// EMMY AI - OPENROUTER CONNECTION
+
+const EMMY_API =
+"https://emmy-ai-backend.ghemmy1001.workers.dev/";
+
+async function requestAI(chat) {
+
+    const memories = getMemories().map(
+        memory => memory.text
+    );
+
+    const history = chat.messages
+        .slice(-30)
+        .map(message => ({
+            role: message.role,
+            content: message.text
+        }));
+
+    const response = await fetch(EMMY_API, {
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            messages: history,
+            memory: memories,
+            mode: currentMode
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.error || "AI connection failed"
+        );
+    }
+
+    return data.reply;
+                     }
