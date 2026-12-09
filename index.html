@@ -219,6 +219,20 @@
 
 </div>
 
+<script>
+window.addEventListener("error", function(event) {
+    alert(
+        "EMMY AI JavaScript Error:\n" +
+        event.message +
+        "\nLine: " + event.lineno
+    );
+});
+
+window.addEventListener("unhandledrejection", function(event) {
+    alert("EMMY AI Promise Error:\n" + event.reason);
+});
+</script>
+
 <script src="app.js" defer></script>
 
 </body>
