@@ -101,10 +101,14 @@ async function sendMessage() {
     } catch (error) {
         typing.remove();
 
-        addMessage(
+                addMessage(
             "assistant",
             "Sorry, I couldn't connect to the AI engine. Please try again."
         );
+
+        console.error(error);
+    }
+}
 
 // DISPLAY MESSAGES
 function addMessage(role, text) {
